@@ -1,3 +1,76 @@
+from django.conf import settings
 from django.db import models
 
+from lendspace.models import TimeStampMixin
+
+
 # Create your models here.
+
+
+class Category(TimeStampMixin):
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=100, unique=True)
+    description = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+class Listing(models.Model):
+    class ConditionChoices(models.TextChoices):
+        NEW = 'new', 'New'
+        LIKE_NEW = 'like', 'Like new'
+        GOOD = 'good', 'Good'
+        FAIR = 'fair', 'Fair'
+        POOR = 'poor', 'Poor'
+
+    class StatusChoices(models.TextChoices):
+        DRAFT = 'draft', 'Draft'
+        PUBLISHED = 'published', 'Published'
+        ARCHIVED = 'archived', 'Archived'
+
+    class LendingTypeChoices(models.TextChoices):
+        FREE = 'free', 'Free'
+        PAID = 'paid', 'Paid'
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    title = models.CharField(max_length=50)
+    slug = models.SlugField(max_length=100, unique=True)
+    description = models.TextField()
+    condition = models.CharField(
+        max_length=4,
+        choices=ConditionChoices.choices,
+        default=ConditionChoices.FAIR
+    )
+    city = models.CharField(max_length=100)
+    country = models.CharField(max_length=100)
+    lending_type = models.CharField(
+        max_length=4,
+        choices=LendingTypeChoices.choices,
+    )
+    daily_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+    )
+    status = models.CharField(
+        max_length=9,
+        choices=StatusChoices.choices,
+        default=StatusChoices.DRAFT
+    )
+    categories = models.ManyToManyField(Category)
+
+
+class ListingImage(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
+    image = models.ImageField(upload_to='listing_images')
+    alt_text = models.CharField(max_length=150)
+    position = models.PositiveIntegerField(default=0)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+
+class Favourite(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('listing', 'user')
