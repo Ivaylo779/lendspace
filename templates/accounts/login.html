@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}
+  Log in — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="auth-page container">
+    <div class="auth-aside">
+      <span class="eyebrow eyebrow-light">Welcome back</span>
+      <h1>
+        Your people.
+        <br>
+        Your place.
+        <br>
+        <em>Your LendSpace.</em>
+      </h1>
+      <p>Pick up where your community left off.</p>
+      <span class="auth-aside-mark">✳</span>
+    </div>
+    <div class="auth-card auth-card-centered">
+      <span class="eyebrow">Good to see you</span>
+      <h2>Log in</h2>
+      <p class="muted-copy">Your neighborhood is just a moment away.</p>
+      <form method="post" class="stacked-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% for field in form %}
+          <div class="field-wrap">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        <button class="btn btn-primary w-100" type="submit">
+          Log in <span>→</span>
+        </button>
+      </form>
+      <p class="auth-switch">
+        New to LendSpace?<a href="{% url 'register' %}">Create an account</a>
+      </p>
+    </div>
+  </section>
+{% endblock %}

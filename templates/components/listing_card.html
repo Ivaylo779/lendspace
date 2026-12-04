@@ -1,0 +1,40 @@
+<article class="listing-card">
+  <a class="listing-image"
+     href="{% url 'listing-detail' listing.slug %}"
+     aria-label="View {{ listing.title }}">
+    {% with image=listing.listingimage_set.all|first %}
+      {% if image %}
+        <img src="{{ image.image.url }}"
+             alt="{{ image.alt_text|default:listing.title }}">
+      {% else %}
+        <div class="image-placeholder">
+          <span>✳</span>
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% if listing.lending_type == "free" %}
+      <span class="price-pill free-pill">Free to borrow</span>
+    {% else %}
+      <span class="price-pill">${{ listing.daily_price }} <small>/ day</small>
+      </span>
+    {% endif %}
+  </a>
+  <div class="listing-card-body">
+    <div class="listing-meta">
+      <span> {{ listing.city }}
+        {% if listing.country %}
+          ,{{ listing.country }}
+        {% endif %}
+      </span>
+      <span class="condition">{{ listing.get_condition_display }}</span>
+    </div>
+    <h3>
+      <a href="{% url 'listing-detail' listing.slug %}">{{ listing.title }}</a>
+    </h3>
+    <div class="listing-owner">
+      <span class="mini-avatar">{{ listing.owner.username|first|upper }}</span>
+      <span>Shared by <a href="{% url 'profile' listing.owner.username %}"> {{ listing.owner.get_full_name|default:listing.owner.username }} </a>
+      </span>
+    </div>
+  </div>
+</article>

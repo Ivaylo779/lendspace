@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}
+  Booking details — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container narrow-page section-pad">
+    <nav class="breadcrumbs">
+      <a href="{% url 'booking-list' %}">Bookings</a>
+      <span>/</span>
+      <span>Request details</span>
+    </nav>
+    <span class="eyebrow">A neighbor-to-neighbor request</span>
+    <h1>
+      Booking<em>details.</em>
+    </h1>
+    <div class="form-card booking-detail-card">
+      <div class="booking-detail-head">
+        <div>
+          <span class="eyebrow">Item</span>
+          <h2>
+            <a href="{% url 'listing-detail' booking.listing.slug %}"> {{ booking.listing.title }} </a>
+          </h2>
+        </div>
+        <span class="status-badge status-{{ booking.status }}"> {{ booking.get_status_display }} </span>
+      </div>
+      <div class="booking-info-grid">
+        <div>
+          <small>Borrower</small>
+          <strong>{{ booking.borrower.get_full_name|default:booking.borrower.username }}</strong>
+        </div>
+        <div>
+          <small>Owner</small>
+          <strong> {{ booking.listing.owner.get_full_name|default:booking.listing.owner.username }} </strong>
+        </div>
+        <div>
+          <small>Pick-up</small>
+          <strong>{{ booking.start_date }}</strong>
+        </div>
+        <div>
+          <small>Return</small>
+          <strong>{{ booking.end_date }}</strong>
+        </div>
+      </div>
+      {% if booking.message %}
+        <div class="booking-note">
+          <small>Note from {{ booking.borrower.username }}</small>
+          <p>{{ booking.message|linebreaksbr }}</p>
+        </div>
+      {% endif %}
+      {% if booking.daily_price %}
+        <div class="price-summary">
+          <span>${{ booking.daily_price }} / day</span>
+          <strong>Total estimate <b>${{ booking.total_price }} </b>
+          </strong>
+        </div>
+      {% else %}
+        <div class="price-summary">
+          <span>Community share</span>
+          <strong>Total <b>Free</b>
+          </strong>
+        </div>
+      {% endif %}
+      {% if user == booking.listing.owner and booking.status == "pending" %}
+        <div class="booking-actions">
+          <form method="post"
+                action="{% url 'booking-update' booking.pk 'approved' %}">
+            {% csrf_token %}
+            <button class="btn btn-primary" type="submit">Approve request</button>
+          </form>
+          <form method="post"
+                action="{% url 'booking-update' booking.pk 'rejected' %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger" type="submit">Decline</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

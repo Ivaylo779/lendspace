@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}
+  {% if request.GET.q %}
+    Search{{ request.GET.q }}
+  {% else %}
+    Browse items
+  {% endif %}
+  — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="page-hero container">
+    <div>
+      <span class="eyebrow">The neighborhood shelf</span>
+      <h1>
+        {% if request.GET.q %}
+          Find your next<em>good find.</em>
+        {% else %}
+          Find what you<em>need.</em>
+        {% endif %}
+      </h1>
+      <p>Useful things, shared by people just around the corner.</p>
+    </div>
+    <form class="search-bar catalog-search"
+          action="{% url 'listings:list' %}"
+          method="get">
+      <span class="search-symbol">⌕</span>
+      <label class="visually-hidden" for="catalog-query">Search items</label>
+      <input id="catalog-query"
+             name="q"
+             type="search"
+             placeholder="Try “drill” or “camping tent”"
+             value="{{ query }}">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+  </section>
+  <section class="container catalog-layout">
+    <aside class="filter-panel">
+      <div class="filter-heading">
+        <h2>Filters</h2>
+        <a href="{% url 'listings:list' %}">Clear all</a>
+      </div>
+      <form method="get" action="{% url 'listings:list' %}">
+        {% if query %}
+          <input type="hidden" name="q" value="{{ query }}">
+        {% endif %}
+        <fieldset>
+          <legend>Category</legend>
+          <select class="form-select" name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+              <option value="{{ category.slug }}"
+                      {% if selected_category == category.slug %}selected{% endif %}> {{ category.name }} </option>
+            {% endfor %}
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>How it's shared</legend>
+          <label class="choice-row">
+          <input type="radio"
+                 name="price"
+                 value=""
+                 {% if not selected_price %}checked{% endif %}> Any price</label>
+          <label class="choice-row">
+          <input type="radio"
+                 name="price"
+                 value="free"
+                 {% if selected_price == 'free' %}checked{% endif %}> Free to borrow</label>
+          <label class="choice-row">
+          <input type="radio"
+                 name="price"
+                 value="paid"
+                 {% if selected_price == 'paid' %}checked{% endif %}> Daily rental</label>
+        </fieldset>
+        <fieldset>
+          <legend>Condition</legend>
+          <select class="form-select" name="condition">
+            <option value="">Any condition</option>
+            {% for value,label in condition_choices %}
+              <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+            <option value="good"
+                    {% if selected_condition == 'good' %}selected{% endif %}>Good</option>
+            <option value="like"
+                    {% if selected_condition == 'like' %}selected{% endif %}>Like new</option>
+            <option value="new" {% if selected_condition == 'new' %}selected{% endif %}>New</option>
+            <option value="fair"
+                    {% if selected_condition == 'fair' %}selected{% endif %}>Fair</option>
+          </select>
+        </fieldset>
+        <button class="btn btn-primary w-100" type="submit">Show items</button>
+      </form>
+    </aside>
+    <div class="catalog-results">
+      <div class="results-heading">
+        <div>
+          <span class="eyebrow">
+            {% if query %}
+              Search results for “{{ query }}”
+            {% else %}
+              Available nearby
+            {% endif %}
+          </span>
+          <h2>
+            Items to borrow<span class="muted-count">({{ listings|length }})</span>
+          </h2>
+        </div>
+        <form method="get">
+          {% if query %}
+            <input type="hidden" name="q" value="{{ query }}">
+          {% endif %}
+          <label class="visually-hidden" for="sort-items">Sort items</label>
+          <select class="form-select sort-select"
+                  id="sort-items"
+                  name="sort"
+                  onchange="this.form.submit()">
+            <option value="newest"
+                    {% if selected_sort == 'newest' %}selected{% endif %}>Recently added</option>
+            <option value="price"
+                    {% if selected_sort == 'price' %}selected{% endif %}>Price: low to high</option>
+            <option value="title"
+                    {% if selected_sort == 'title' %}selected{% endif %}>Name: A to Z</option>
+          </select>
+        </form>
+      </div>
+      {% if listings %}
+        <div class="listing-grid">
+          {% for listing in listings %}
+            {% include "components/listing_card.html" %}
+          {% endfor %}
+        </div>
+      {% else %}
+        {% include "components/empty_state.html" with title="No items found" description="Try a different search or remove a filter to see more nearby." action_url="/listings/" action_label="Clear filters" %}
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

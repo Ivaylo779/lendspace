@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}
+  Page not found — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="error-page container">
+    <span class="error-illustration">4<span>✳</span>4</span>
+    <span class="eyebrow">A little off the map</span>
+    <h1>
+      This page wandered<em>off.</em>
+    </h1>
+    <p>We couldn't find what you were looking for. Maybe it got shared somewhere else.</p>
+    <a class="btn btn-primary" href="{% url 'home' %}">Back to home <span>→</span>
+    </a>
+  </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+<div class="empty-state">
+  <span class="empty-icon" aria-hidden="true">✳</span>
+  <h2>{{ title|default:"Nothing here just yet" }}</h2>
+  <p>{{ description|default:"When there’s something to see, it’ll show up here." }}</p>
+  {% if action_url %}
+    <a class="btn btn-primary"
+       href="{{ action_url }}">{{ action_label|default:"Explore items" }}</a>
+  {% endif %}
+</div>

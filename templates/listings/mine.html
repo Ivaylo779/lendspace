@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}
+  My listings — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container section-pad">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Your sharing shelf</span>
+        <h1>
+          My<em>listings.</em>
+        </h1>
+        <p class="muted-copy">Keep your items up to date for your neighbors.</p>
+      </div>
+      <a class="btn btn-primary" href="{% url 'listing-create' %}">＋ List an item</a>
+    </div>
+    {% if listings %}
+      <div class="listing-grid">
+        {% for listing in listings %}
+          <article class="listing-card">
+            {% include "components/listing_card.html" with listing=listing %}
+            <div class="listing-manage">
+              <span class="status-badge status-{{ listing.status }}"> {{ listing.get_status_display }} </span>
+              <a href="{% url 'listing-edit' listing.slug %}">Edit listing →</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="Your sharing shelf is empty" description="List an item and give it a useful life with someone nearby." action_url="/listings/new/" action_label="List your first item" %}
+    {% endif %}
+  </section>
+{% endblock %}

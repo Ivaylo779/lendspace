@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ member.get_full_name|default:member.username }} — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="profile-hero">
+    <div class="container profile-intro">
+      <div class="profile-avatar">
+        {% if member.profile.avatar %}
+          <img src="{{ member.profile.avatar.url }}" alt="">
+        {{ else }} {{ member.username|first|upper }}
+        {% endif %}
+      </div>
+      <div class="profile-copy">
+        <span class="eyebrow">A LendSpace neighbor</span>
+        <h1>{{ member.get_full_name|default:member.username }}</h1>
+        <p class="muted-copy">
+          {% if member.profile.city %}
+            ⌖{{ member.profile.city }}
+            {% if member.profile.country %}
+              ,{{ member.profile.country }}
+            {% endif %}
+          {% else %}
+            Community member
+          {% endif %}
+        </p>
+        <p>{{ member.profile.bio|default:"Sharing good things with the neighborhood." }}</p>
+      </div>
+      {% if user == member %}
+        <a class="btn btn-outline-primary ms-auto"
+           href="{% url 'profile-edit' %}">Edit profile</a>
+      {% endif %}
+    </div>
+  </section>
+  <section class="container section-pad">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Shared with the community</span>
+        <h2>{{ listings|length }} item{{ listings|length|pluralize }} listed</h2>
+      </div>
+    </div>
+    {% if listings %}
+      <div class="listing-grid">
+        {% for listing in listings %}
+          {% include "components/listing_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components\empty_state.html" with title="No items listed yet" description="This neighbor hasn't shared an item yet." %}
+    {% endif %}
+  </section>
+{% endblock %}

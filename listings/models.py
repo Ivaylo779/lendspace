@@ -11,7 +11,6 @@ class Category(TimeStampMixin):
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=100, unique=True)
     description = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
 
 class Listing(models.Model):
     class ConditionChoices(models.TextChoices):
@@ -30,7 +29,11 @@ class Listing(models.Model):
         FREE = 'free', 'Free'
         PAID = 'paid', 'Paid'
 
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='listings',
+    )
     title = models.CharField(max_length=50)
     slug = models.SlugField(max_length=100, unique=True)
     description = models.TextField()
@@ -56,11 +59,19 @@ class Listing(models.Model):
         choices=StatusChoices.choices,
         default=StatusChoices.DRAFT
     )
-    categories = models.ManyToManyField(Category)
+    categories = models.ManyToManyField(
+        Category,
+        related_name='listings',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
 
 
 class ListingImage(models.Model):
-    listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
+    listing = models.ForeignKey(
+        Listing,
+        on_delete=models.CASCADE,
+        related_name='listing_images',
+    )
     image = models.ImageField(upload_to='listing_images')
     alt_text = models.CharField(max_length=150)
     position = models.PositiveIntegerField(default=0)
@@ -68,9 +79,16 @@ class ListingImage(models.Model):
 
 
 class Favourite(models.Model):
-    listing = models.ForeignKey(Listing, on_delete=models.CASCADE)
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    created_at = models.DateTimeField(auto_now_add=True)
+    listing = models.ForeignKey(
+        Listing,
+        on_delete=models.CASCADE,
+        related_name='favourites',
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='favourites',
+    )
 
     class Meta:
         unique_together = ('listing', 'user')

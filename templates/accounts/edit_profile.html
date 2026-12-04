@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}
+  Edit profile — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container narrow-page section-pad">
+    <span class="eyebrow">Make it yours</span>
+    <h1>
+      Edit your<em>profile.</em>
+    </h1>
+    <p class="muted-copy">A little about you helps neighbors feel at home.</p>
+    <form method="post"
+          enctype="multipart/form-data"
+          class="form-card stacked-form">
+      {% csrf_token %}
+      {% if profile.avatar %}
+        <img class="profile-preview"
+             src="{{ profile.avatar.url }}"
+             alt="Current profile avatar">
+      {% endif %}
+      <div class="field-wrap">
+        <label for="avatar">Profile photo</label>
+        <input id="avatar"
+               class="form-control"
+               type="file"
+               name="avatar"
+               accept="image/*">
+      </div>
+      <div class="field-wrap">
+        <label for="bio">A few words about you</label>
+        <textarea class="form-control" id="bio" name="bio" rows="4"> {{ profile.bio }} </textarea>
+      </div>
+      <div class="form-row">
+        <div class="field-wrap">
+          <label for="city">City</label>
+          <input class="form-control" id="city" name="city" value="{{ profile.city }}">
+        </div>
+        <div class="field-wrap">
+          <label for="country">Country</label>
+          <input class="form-control"
+                 id="country"
+                 name="country"
+                 value="{{ profile.country }}">
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">
+        Save changes <span>→</span>
+      </button>
+    </form>
+  </section>
+{% endblock %}

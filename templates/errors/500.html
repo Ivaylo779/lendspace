@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}
+  Something went wrong — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="error-page container">
+    <span class="error-illustration">5<span>✳</span>0</span>
+    <span class="eyebrow">A small hiccup</span>
+    <h1>
+      Something didn't<em>go to plan.</em>
+    </h1>
+    <p>Our team has been notified. Please try again in a little while.</p>
+    <a class="btn btn-primary" href="{% url 'home' %}">Back to home <span>→</span>
+    </a>
+  </section>
+{% endblock %}

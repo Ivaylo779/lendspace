@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ page_title }} — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container narrow-page section-pad">
+    <span class="eyebrow">Give a good thing another life</span>
+    <h1>
+      {{ page_title|default:"List an item" }} <em>.</em>
+    </h1>
+    <p class="muted-copy">Tell your neighbors a little about what you're sharing.</p>
+    <form method="post"
+          enctype="multipart/form-data"
+          class="form-card stacked-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+      {% endif %}
+      {% for field in form %}
+        {% if field.name == "categories" %}
+          <fieldset class="field-wrap">
+            <legend>{{ field.label }}</legend>
+            <div class="category-checkboxes">{{ field }}</div>
+          </fieldset>
+        {% else %}
+          <div class="field-wrap">
+            <label for="{{ field.id_for_label }}">
+              {{ field.label }}
+              {% if field.name == "image" %}
+                <span class="optional">(optional)</span>
+              {% endif %}
+            </label>
+            {{ field }}
+            {% for error in field.errors %}
+              <span class="field-error">{{ error }}</span>
+            {% endfor %}
+            {% if field.help_text %}
+              <small class="form-help">{{ field.help_text }}</small>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+      <div class="form-note">
+        Your address stays private. Only your city is shown to neighbors.
+      </div>
+      <button class="btn btn-primary" type="submit">
+        {% if listing %}
+          Save changes
+        {% else %}
+          Publish listing
+        {% endif %}
+        <span>→</span>
+      </button>
+    </form>
+  </section>
+{% endblock %}

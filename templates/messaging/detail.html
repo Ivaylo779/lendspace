@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ conversation.listing.title }} conversation — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container message-page">
+    <a class="back-link" href="{% url 'conversation-list' %}">← All conversations</a>
+    <div class="message-window">
+      <header class="message-header">
+        <span class="row-avatar">{{ conversation.listing.title|first|upper }}</span>
+        <div>
+          <strong>{{ conversation.listing.title }}</strong>
+          <small>
+            {% for participant in conversation.participants.all %}
+              {% if participant != user %}
+                Chatting with{{ participant.get_full_name|default:participant.username }}
+              {% endif %}
+            {% endfor %}
+          </small>
+        </div>
+        <a href="{% url 'listing-detail' conversation.listing.slug %}"
+           class="text-link">View item ↗</a>
+      </header>
+      <div class="message-thread">
+        {% for message in conversation.messages.all %}
+          <div class="message-bubble {% if message.sender == user %}message-mine{% endif %}">
+            <small> {{ message.sender.get_full_name|default:message.sender.username }} · {{ message.created_at|date:"M j, g:i a" }} </small>
+            <p>{{ message.content|linebreaksbr }}</p>
+          </div>
+        {% empty %}
+          <div class="thread-empty">
+            <span>✳</span>
+            <p>Say hello and get the conversation started.</p>
+          </div>
+        {% endfor %}
+      </div>
+      <form class="message-compose" method="post">
+        {% csrf_token %}
+        <label class="visually-hidden" for="message-content">Write a message</label>
+        <textarea id="message-content" name="content" rows="2" placeholder="Write a friendly message…" required>
+</textarea>
+        <button class="btn btn-primary" type="submit" aria-label="Send message">
+          Send <span>→</span>
+        </button>
+      </form>
+    </div>
+  </section>
+{% endblock %}

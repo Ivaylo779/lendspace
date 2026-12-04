@@ -1,0 +1,9 @@
+<a class="category-card"
+   href="{% url 'category-detail' category.slug %}">
+  <span class="category-icon" aria-hidden="true">{% cycle "⌂" "✿" "◈" "⌁" "✧" "◌" %}</span>
+  <span class="category-card-copy">
+    <strong>{{ category.name }}</strong>
+    <small> {{ category.description|default:"Find something useful nearby"|truncatewords:8 }} </small>
+  </span>
+  <span class="category-arrow" aria-hidden="true">↗</span>
+</a>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ category.name }} — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="page-hero container">
+    <nav class="breadcrumbs">
+      <a href="{% url 'category-list' %}">Categories</a>
+      <span>/</span>
+      <span>{{ category.name }}</span>
+    </nav>
+    <span class="eyebrow">Browse a little closer</span>
+    <h1>
+      {{ category.name }} <em>to borrow.</em>
+    </h1>
+    <p>{{ category.description }}</p>
+  </section>
+  <section class="container section-pad">
+    {% if listings %}
+      <div class="listing-grid">
+        {% for listing in listings %}
+          {% include "components/listing_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="Nothing in this category yet" description="Explore all available items or check back as neighbors add more." action_url="/listings/" action_label="Browse all items" %}
+    {% endif %}
+  </section>
+{% endblock %}

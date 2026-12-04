@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}
+  {{ listing.title }} — LendSpace
+{% endblock %}
+{% block content %}
+  <div class="container detail-wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'listing-list' %}">Browse</a>
+      <span>/</span>
+      <span>{{ listing.title }}</span>
+    </nav>
+    <div class="detail-grid">
+      <section class="detail-main">
+        <div class="gallery-main">
+          {% with image=listing.listingimage_set.all|first %}
+            {% if image %}
+              <img src="{{ image.image.url }}"
+                   alt="{{ image.alt_text|default:listing.title }}">
+            {% else %}
+              <div class="image-placeholder detail-placeholder">
+                <span>✳</span>
+              </div>
+            {% endif %}
+          {% endwith %}
+          <span class="gallery-tag">
+            {% if listing.lending_type == "free" %}
+              FREE TO BORROW
+            {% else %}
+              COMMUNITY LISTING
+            {% endif %}
+          </span>
+        </div>
+        {% if listing.listingimage_set.count > 1 %}
+          <div class="gallery-thumbs">
+            {% for image in listing.listingimage_set.all %}
+              <img src="{{ image.image.url }}"
+                   alt="{{ image.alt_text|default:listing.title }}">
+            {% endfor %}
+          </div>
+        {% endif %}
+        <div class="detail-title-row">
+          <div>
+            <span class="eyebrow"> {{ listing.city }}
+              {% if listing.country %}
+                ,{{ listing.country }}
+              {% endif %}
+            </span>
+            <h1>{{ listing.title }}</h1>
+          </div>
+          <span class="condition-chip">Condition: <strong> {{ listing.get_condition_display }} </strong>
+          </span>
+        </div>
+        <div class="detail-block">
+          <h2>About this item</h2>
+          <p class="detail-description">{{ listing.description|linebreaksbr }}</p>
+        </div>
+        <div class="detail-block">
+          <h2>Picked for sharing</h2>
+          <p class="muted-copy">
+            This item is shared by a local community member. Please treat it with care and return it in the same condition.
+          </p>
+        </div>
+      </section>
+      <aside class="detail-sidebar">
+        <div class="request-card">
+          <div class="detail-price">
+            {% if listing.lending_type == "free" %}
+              <strong>Free</strong>
+              <span>to borrow</span>
+            {% else %}
+              <strong>${{ listing.daily_price }}</strong>
+              <span>per day</span>
+            {% endif %}
+          </div>
+          <div class="owner-mini">
+            <a class="owner-avatar"
+               href="{% url 'profile' listing.owner.username %}"> {{ listing.owner.username|first|upper }} </a>
+            <div>
+              <small>Shared by</small>
+              <a href="{% url 'profile' listing.owner.username %}"> {{ listing.owner.get_full_name|default:listing.owner.username }} </a>
+              <span class="owner-rating">★ <b>Community member</b>
+              </span>
+            </div>
+          </div>
+          {% if user.is_authenticated and user != listing.owner %}
+            <form method="post">
+              {% csrf_token %}
+              <h2>Request to borrow</h2>
+              <div class="form-row">
+                <div class="field-wrap">
+                  <label for="{{ booking_form.start_date.id_for_label }}">Pick-up date</label>
+                  {{ booking_form.start_date }} {{ booking_form.start_date.errors }}
+                </div>
+                <div class="field-wrap">
+                  <label for="{{ booking_form.end_date.id_for_label }}">Return date</label>
+                  {{ booking_form.end_date }} {{ booking_form.end_date.errors }}
+                </div>
+              </div>
+              <div class="field-wrap">
+                <label for="{{ booking_form.message.id_for_label }}">
+                  A note to the owner <span class="optional">(optional)</span>
+                </label>
+                {{ booking_form.message }}
+              </div>
+              <button class="btn btn-primary w-100" type="submit">
+                Send borrow request <span>→</span>
+              </button>
+              <p class="form-reassurance">No payment or commitment until the owner responds.</p>
+            </form>
+          {% elif not user.is_authenticated %}
+            <a class="btn btn-primary w-100"
+               href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to request this item</a>
+          {% else %}
+            <p class="muted-copy">This is your listing.</p>
+          {% endif %}
+          {% if user.is_authenticated and user != listing.owner %}
+            <div class="sidebar-actions">
+              <form method="post" action="{% url 'favourite-toggle' listing.slug %}">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button class="btn btn-outline-primary w-100" type="submit">
+                  {% if is_favourite %}
+                    ♥ Saved to favorites
+                  {% else %}
+                    ♡ Save to favorites
+                  {% endif %}
+                </button>
+              </form>
+              <a class="text-link"
+                 href="{% url 'start-conversation' listing.slug %}">Message the owner ↗</a>
+            </div>
+          {% endif %}
+        </div>
+        <div class="trust-note">
+          <span>✳</span>
+          <p>
+            <strong>Good neighbors, good things.</strong>
+            <br>
+            Keep communication friendly and agree on handover details together.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+{% endblock %}

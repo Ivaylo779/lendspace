@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}
+  Messages — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container section-pad">
+    <span class="eyebrow">The friendly part</span>
+    <h1>
+      Your<em>conversations.</em>
+    </h1>
+    <p class="muted-copy">A quick hello goes a long way.</p>
+    {% if conversations %}
+      <div class="simple-list">
+        {% for conversation in conversations %}
+          <a class="simple-list-row"
+             href="{% url 'conversation-detail' conversation.pk %}">
+            <span class="row-avatar">{{ conversation.listing.title|first|upper }}</span>
+            <span class="row-main">
+              <strong>{{ conversation.listing.title }}</strong>
+              <small>
+                {% for participant in conversation.participants.all %}
+                  {% if participant != user %}
+                    {{ participant.get_full_name|default:participant.username }}
+                  {% endif %}
+                {% endfor %}
+              ·{{ conversation.messages.last.content|default:"Start the conversation" }} </small>
+            </span>
+            <span class="row-arrow">→</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No conversations yet" description="Message an item owner to say hello or ask a question." action_url="/listings/" action_label="Browse items" %}
+    {% endif %}
+  </section>
+{% endblock %}

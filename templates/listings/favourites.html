@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}
+  Favorites — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container section-pad">
+    <span class="eyebrow">Saved for later</span>
+    <h1>
+      Your<em>favorites.</em>
+    </h1>
+    <p class="muted-copy">Items you’ve got your eye on.</p>
+    {% if listings %}
+      <div class="listing-grid mt-4">
+        {% for listing in listings %}
+          {% include "components/listing_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="Nothing saved just yet" description="Save a listing you like and it'll be waiting here." action_url="/listings/" action_label="Browse items" %}
+    {% endif %}
+  </section>
+{% endblock %}

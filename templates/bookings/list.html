@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}
+  Bookings — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container section-pad">
+    <span class="eyebrow">Borrowing, made neighborly</span>
+    <h1>
+      Your <em>bookings.</em>
+    </h1>
+    <p class="muted-copy">Keep track of what you're borrowing and what you're sharing.</p>
+    <ul class="nav nav-tabs booking-tabs" id="bookingTabs" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#incoming"
+                type="button">
+          Requests for my items <span class="tab-count">{{ incoming|length }}</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#outgoing"
+                type="button">
+          My borrow requests <span class="tab-count">{{ outgoing|length }}</span>
+        </button>
+      </li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="incoming">
+        {% if incoming %}
+          <div class="simple-list">
+            {% for booking in incoming %}
+              <a class="simple-list-row" href="{% url 'booking-detail' booking.pk %}">
+                <span class="row-avatar">{{ booking.borrower.username|first|upper }}</span>
+                <span class="row-main">
+                  <strong>{{ booking.listing.title }}</strong>
+                  <small> {{ booking.borrower.get_full_name|default:booking.borrower.username }} · {{ booking.start_date }} – {{ booking.end_date }} </small>
+                </span>
+                <span class="status-badge status-{{ booking.status }}"> {{ booking.get_status_display }} </span>
+                <span class="row-arrow">→</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% include "components/empty_state.html" with title="No incoming requests" description="When someone asks to borrow one of your items, you'll see it here." %}
+        {% endif %}
+      </div>
+      <div class="tab-pane fade" id="outgoing">
+        {% if outgoing %}
+          <div class="simple-list">
+            {% for booking in outgoing %}
+              <a class="simple-list-row" href="{% url 'booking-detail' booking.pk %}">
+                <span class="row-avatar">{{ booking.listing.title|first|upper }}</span>
+                <span class="row-main">
+                  <strong>{{ booking.listing.title }}</strong>
+                  <small>From {{ booking.listing.owner.get_full_name|default:booking.listing.owner.username }} · {{ booking.start_date }} – {{ booking.end_date }} </small>
+                </span>
+                <span class="status-badge status-{{ booking.status }}"> {{ booking.get_status_display }} </span>
+                <span class="row-arrow">→</span>
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          {% include "components/empty_state.html" with title="No borrow requests yet" description="Find something useful nearby and send a request to its owner." action_url="/listings/" action_label="Browse items" %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

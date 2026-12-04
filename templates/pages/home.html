@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}
+  LendSpace — Borrow less. Share more.
+{% endblock %}
+{% block content %}
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span> A neighborhood that shares</span>
+        <h1>
+          Good things
+          <br>
+          are <em>meant to be</em>
+          <br>
+          shared.
+        </h1>
+        <p class="hero-intro">
+          Find what you need from people nearby. Lend what you have. Make a little more room for community.
+        </p>
+        <form class="search-bar hero-search"
+              action="{# url search-results #}"
+              method="get">
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <label class="visually-hidden" for="hero-query">What are you looking for?</label>
+          <input id="hero-query"
+                 type="search"
+                 name="q"
+                 placeholder="What are you looking for?"
+                 value="{{ request.GET.q }}">
+          <label class="visually-hidden" for="hero-location">Location</label>
+          <span class="location-symbol" aria-hidden="true">⌖</span>
+          <input id="hero-location"
+                 class="location-input"
+                 type="text"
+                 name="location"
+                 placeholder="Your neighborhood">
+          <button class="btn btn-primary" type="submit">
+            Find an item <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <div class="hero-note">
+          <span class="avatar-stack">
+            <i>J</i>
+            <i>M</i>
+            <i>A</i>
+          </span>
+          <span>Join your neighbors in sharing more</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Community members sharing useful items">
+        <div class="hero-photo hero-photo-main">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85"
+               alt="A bright, welcoming home workshop">
+        </div>
+        <div class="hero-photo hero-photo-small">
+          <img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=85"
+               alt="Tools ready to lend">
+        </div>
+        <div class="hero-sticker">
+          <span>✳</span>
+          <strong>Good things
+            <br>
+          go further.</strong>
+        </div>
+        <div class="hero-caption">
+          <span class="caption-dot"></span> Shared nearby, loved again
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom container">
+      <span>MAKE USE OF WHAT'S ALREADY HERE</span>
+      <span class="hero-line"></span>
+      <span>BETTER TOGETHER <b>✳</b>
+      </span>
+    </div>
+  </section>
+  <section class="section-pad container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Good finds, close by</span>
+        <h2>Popular in your community</h2>
+      </div>
+      <a class="text-link" href="{# url listing-list #}">Explore all items <span>→</span>
+      </a>
+    </div>
+    {% if featured_listings %}
+      <div class="listing-grid">
+        {% for listing in featured_listings %}
+          {% include "components/listing_card.html" with listing=listing %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="Your neighborhood's first share starts here" description="There aren't any listings yet. Be the first to share something useful." action_url="/listings/new/" action_label="List an item" %}
+    {% endif %}
+  </section>
+  <section class="category-section">
+    <div class="container section-pad">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Browse by what you need</span>
+          <h2>A little of everything</h2>
+        </div>
+        <a class="text-link" href="{# url category-list #}">All categories <span>→</span>
+        </a>
+      </div>
+      <div class="category-grid">
+        {% for category in categories %}
+          {% include "components/category_card.html" %}
+        {% empty %}
+          <p class="muted-copy">New categories are coming soon.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="how-section section-pad container" id="how-it-works">
+    <div class="how-intro">
+      <span class="eyebrow">Simple by nature</span>
+      <h2>
+        Sharing just
+        <br>
+        makes sense.
+      </h2>
+      <p>
+        No checkout. No clutter. Just neighbors helping neighbors get more out of what we already have.
+      </p>
+      <a class="btn btn-outline-primary" href="{% url 'register' %}">Become a member <span>→</span>
+      </a>
+    </div>
+    <div class="how-steps">
+      <article>
+        <span class="step-number">01</span>
+        <div>
+          <h3>Find your thing</h3>
+          <p>Search your neighborhood for the item you need, for as long as you need it.</p>
+        </div>
+        <span class="step-symbol">⌕</span>
+      </article>
+      <article>
+        <span class="step-number">02</span>
+        <div>
+          <h3>Say hello</h3>
+          <p>Send a friendly request and agree on the details directly with your neighbor.</p>
+        </div>
+        <span class="step-symbol">↗</span>
+      </article>
+      <article>
+        <span class="step-number">03</span>
+        <div>
+          <h3>Pass it around</h3>
+          <p>Enjoy what you borrowed, then return it ready for the next person.</p>
+        </div>
+        <span class="step-symbol">✳</span>
+      </article>
+    </div>
+  </section>
+  <section class="join-banner container">
+    <div>
+      <span class="eyebrow eyebrow-light">A good place to start</span>
+      <h2>
+        Have something
+        <br>
+        worth sharing?
+      </h2>
+      <p>Someone nearby could use it today.</p>
+    </div>
+    <a href="{# url listing-create #}" class="btn btn-light">List an item <span>→</span>
+    </a>
+    <span class="join-decoration">✳</span>
+  </section>
+{% endblock %}

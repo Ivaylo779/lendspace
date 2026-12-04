@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}
+  Categories — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="page-hero container">
+    <div>
+      <span class="eyebrow">A shelf for every need</span>
+      <h1>
+        Browse by<em>category.</em>
+      </h1>
+      <p>From small fixes to big weekends, find what your community can share.</p>
+    </div>
+  </section>
+  <section class="container section-pad category-page-grid">
+    {% for category in categories %}
+      {% include "components/category_card.html" %}
+    {% empty %}
+      {% include "components/empty_state.html" with title="Categories are on their way" description="Check back soon to explore what your neighbors are sharing." %}
+    {% endfor %}
+  </section>
+{% endblock %}
