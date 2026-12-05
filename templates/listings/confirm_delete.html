@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}
+  Remove listing — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container narrow-page section-pad">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{% url 'my-listings' %}">My listings</a>
+      <span>/</span>
+      <span>Remove listing</span>
+    </nav>
+    <div class="form-card">
+      <span class="eyebrow">Manage your sharing shelf</span>
+      <h1>Remove this <em>listing?</em></h1>
+      <p class="muted-copy">
+        Are you sure you want to delete <strong>{{ listing.title }}</strong>?
+        This action cannot be undone.
+      </p>
+      <form method="post" action="">
+        {% csrf_token %}
+        <div class="d-flex flex-wrap gap-2">
+          <button class="btn btn-danger" type="submit">Yes, delete listing</button>
+          <a class="btn btn-outline-primary" href="{% url 'my-listings' %}">Keep listing</a>
+        </div>
+      </form>
+    </div>
+  </section>
+{% endblock %}

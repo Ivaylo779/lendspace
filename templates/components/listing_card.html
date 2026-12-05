@@ -1,8 +1,8 @@
 <article class="listing-card">
   <a class="listing-image"
-     href="{% url 'listing-detail' listing.slug %}"
+     href="{% url 'listings:detail' listing.slug %}"
      aria-label="View {{ listing.title }}">
-    {% with image=listing.listingimage_set.all|first %}
+    {% with image=listing.listing_images.all|first %}
       {% if image %}
         <img src="{{ image.image.url }}"
              alt="{{ image.alt_text|default:listing.title }}">
@@ -29,7 +29,7 @@
       <span class="condition">{{ listing.get_condition_display }}</span>
     </div>
     <h3>
-      <a href="{% url 'listing-detail' listing.slug %}">{{ listing.title }}</a>
+      <a href="{% url 'listings:detail' listing.slug %}">{{ listing.title }}</a>
     </h3>
     <div class="listing-owner">
       <span class="mini-avatar">{{ listing.owner.username|first|upper }}</span>

@@ -35,7 +35,10 @@ ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS').split(',')
 AUTH_USER_MODEL = 'accounts.LendSpaceUser'
 
 STATICFILES_DIRS = [BASE_DIR / 'static']
-# Application definition
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
 
 INSTALLED_APPS = [
     'django.contrib.admin',

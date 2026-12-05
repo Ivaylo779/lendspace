@@ -24,4 +24,5 @@ urlpatterns = [
     path('', HomePageView.as_view(), name='home'),
     path('listings/', include('listings.urls')),
     path('accounts/', include('accounts.urls')),
+    path('bookings/', include('bookings.urls')),
 ]

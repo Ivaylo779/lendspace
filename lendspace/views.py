@@ -11,7 +11,7 @@ class HomePageView(TemplateView):
 
         context['featured_listings'] = Listing.objects.filter(
             status=Listing.StatusChoices.PUBLISHED
-        ).select_related('owner').prefetch_related('listing_images').order_by('-pk')[:10]
+        ).select_related('owner').prefetch_related('listing_images').order_by('-created_at')[:10]
 
         context['categories'] = Category.objects.order_by('-name')[:8]
 

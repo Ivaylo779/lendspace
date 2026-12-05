@@ -13,10 +13,10 @@
           <br>
           are <em>meant to be</em>
           <br>
-          shared.
+          shared
         </h1>
         <p class="hero-intro">
-          Find what you need from people nearby. Lend what you have. Make a little more room for community.
+          Find what you need from people nearby. Lend what you have.
         </p>
         <form class="search-bar hero-search"
               action="{# url search-results #}"
@@ -45,7 +45,7 @@
             <i>M</i>
             <i>A</i>
           </span>
-          <span>Join your neighbors in sharing more</span>
+          <span>Join your neighbors in sharing more.</span>
         </div>
       </div>
       <div class="hero-art" aria-label="Community members sharing useful items">
@@ -81,7 +81,7 @@
         <span class="eyebrow">Good finds, close by</span>
         <h2>Popular in your community</h2>
       </div>
-      <a class="text-link" href="{# url listing-list #}">Explore all items <span>→</span>
+      <a class="text-link" href="{% url 'listings:list' %}">Explore all items <span>→</span>
       </a>
     </div>
     {% if featured_listings %}
@@ -91,7 +91,7 @@
         {% endfor %}
       </div>
     {% else %}
-      {% include "components/empty_state.html" with title="Your neighborhood's first share starts here" description="There aren't any listings yet. Be the first to share something useful." action_url="/listings/new/" action_label="List an item" %}
+      {% include "components/empty_state.html" with title="Your neighborhood's first share starts here" description="There aren't any listings yet. Be the first to share something useful." action_url='listings/create/' action_label="List an item" %}
     {% endif %}
   </section>
   <section class="category-section">
@@ -164,7 +164,7 @@
       </h2>
       <p>Someone nearby could use it today.</p>
     </div>
-    <a href="{# url listing-create #}" class="btn btn-light">List an item <span>→</span>
+    <a href="{% url 'listings:create' %}" class="btn btn-light">List an item <span>→</span>
     </a>
     <span class="join-decoration">✳</span>
   </section>
