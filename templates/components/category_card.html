@@ -1,5 +1,5 @@
 <a class="category-card"
-   href="{% url 'category-detail' category.slug %}">
+   href="{% url 'listings:categories_detail' category.slug %}">
   <span class="category-icon" aria-hidden="true">{% cycle "⌂" "✿" "◈" "⌁" "✧" "◌" %}</span>
   <span class="category-card-copy">
     <strong>{{ category.name }}</strong>

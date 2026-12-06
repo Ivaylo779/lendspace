@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}
+  My bookings — LendSpace
+{% endblock %}
+{% block content %}
+  <section class="container section-pad">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Borrowing, made neighborly</span>
+        <h1>My <em>bookings.</em></h1>
+        <p class="muted-copy">Keep track of items you’ve requested to borrow.</p>
+      </div>
+    </div>
+    {% if bookings %}
+      <div class="simple-list">
+        {% for booking in bookings %}
+          <a class="simple-list-row" href="{% url 'booking-detail' booking.pk %}">
+            <span class="row-avatar">{{ booking.listing.title|first|upper }}</span>
+            <span class="row-main">
+              <strong>{{ booking.listing.title }}</strong>
+              <small>
+                From {{ booking.listing.owner.get_full_name|default:booking.listing.owner.username }}
+                · {{ booking.start_date }} – {{ booking.end_date }}
+              </small>
+            </span>
+            <span class="status-badge status-{{ booking.status }}">
+              {{ booking.get_status_display }}
+            </span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="No bookings yet" description="When you request to borrow an item, it will appear here." action_url="/listings/" action_label="Browse items" %}
+    {% endif %}
+  </section>
+{% endblock %}

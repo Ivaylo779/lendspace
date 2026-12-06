@@ -86,3 +86,8 @@ class BookingActionView(LoginRequiredMixin, DetailView):
 
         return redirect('bookings:detail', pk=booking.pk)
 
+
+class MyBookingsView(LoginRequiredMixin, ListView):
+    model = Booking
+    context_object_name = 'bookings'
+    template_name = 'bookings/mine.html'

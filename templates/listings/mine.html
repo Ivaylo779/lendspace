@@ -8,11 +8,11 @@
       <div>
         <span class="eyebrow">Your sharing shelf</span>
         <h1>
-          My<em>listings.</em>
+          Your <em>listings.</em>
         </h1>
         <p class="muted-copy">Keep your items up to date for your neighbors.</p>
       </div>
-      <a class="btn btn-primary" href="{% url 'listing-create' %}">＋ List an item</a>
+      <a class="btn btn-primary" href="{% url 'listings:create' %}">＋ List an item</a>
     </div>
     {% if listings %}
       <div class="listing-grid">
@@ -21,7 +21,7 @@
             {% include "components/listing_card.html" with listing=listing %}
             <div class="listing-manage">
               <span class="status-badge status-{{ listing.status }}"> {{ listing.get_status_display }} </span>
-              <a href="{% url 'listing-edit' listing.slug %}">Edit listing →</a>
+              <a href="{% url 'listings:update' listing.slug %}">Edit listing →</a>
             </div>
           </article>
         {% endfor %}

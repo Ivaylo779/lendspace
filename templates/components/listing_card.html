@@ -33,7 +33,7 @@
     </h3>
     <div class="listing-owner">
       <span class="mini-avatar">{{ listing.owner.username|first|upper }}</span>
-      <span>Shared by <a href="{% url 'profile' listing.owner.username %}"> {{ listing.owner.get_full_name|default:listing.owner.username }} </a>
+      <span>Shared by <a href="{% url 'profile-detail' listing.owner.username %}"> {{ listing.owner.get_full_name|default:listing.owner.username }} </a>
       </span>
     </div>
   </div>

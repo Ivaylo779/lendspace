@@ -1,9 +1,10 @@
 from django.urls import path, include
 from .views import ListingListView, ListingDetailView, ListingCreateView, ListingUpdateView, ListingDeleteView, \
-    CategoryListView, CategoryDetailView
+    CategoryListView, CategoryDetailView, MyListingsView
 
 app_name = 'listings'
 urlpatterns = [
+    path('personal/', MyListingsView.as_view(), name='mine'),
     path('categories/', CategoryListView.as_view(), name='categories_list'),
     path('categories/<slug:slug>/', CategoryDetailView.as_view(), name='categories_detail'),
     path('list/', ListingListView.as_view(), name='list'),

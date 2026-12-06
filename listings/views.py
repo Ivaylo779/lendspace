@@ -124,6 +124,16 @@ class ListingDeleteView(LoginRequiredMixin, DeleteView):
 
 
 
+class MyListingsView(LoginRequiredMixin, ListView):
+    model = Listing
+    context_object_name = 'listings'
+    template_name = 'listings/mine.html'
+
+    def get_queryset(self):
+        return Listing.objects.filter(owner=self.request.user).order_by('-created_at')
+
+
+
 class CategoryListView(ListView):
     model = Category
     context_object_name = 'categories'
