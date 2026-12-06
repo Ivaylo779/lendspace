@@ -58,7 +58,7 @@
                         aria-label="Account menu">{{ user.username|first|upper }}</button>
                 <ul class="dropdown-menu dropdown-menu-end">
                   <li>
-                    <a class="dropdown-item" href="{# url dashboard #}">Dashboard</a>
+                    <a class="dropdown-item" href="{% url 'dashboard' %}">Dashboard</a>
                   </li>
                   <li>
                     <a class="dropdown-item" href="{% url 'profile-detail' user.username %}">My profile</a>

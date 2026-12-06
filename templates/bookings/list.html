@@ -32,7 +32,7 @@
         {% if incoming %}
           <div class="simple-list">
             {% for booking in incoming %}
-              <a class="simple-list-row" href="{% url 'booking-detail' booking.pk %}">
+              <a class="simple-list-row" href="{% url 'bookings:detail' booking.pk %}">
                 <span class="row-avatar">{{ booking.borrower.username|first|upper }}</span>
                 <span class="row-main">
                   <strong>{{ booking.listing.title }}</strong>
@@ -51,7 +51,7 @@
         {% if outgoing %}
           <div class="simple-list">
             {% for booking in outgoing %}
-              <a class="simple-list-row" href="{% url 'booking-detail' booking.pk %}">
+              <a class="simple-list-row" href="{% url 'bookings:detail' booking.pk %}">
                 <span class="row-avatar">{{ booking.listing.title|first|upper }}</span>
                 <span class="row-main">
                   <strong>{{ booking.listing.title }}</strong>

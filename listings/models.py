@@ -68,10 +68,7 @@ class Listing(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            base_slug = slugify(
-                f'{self.owner.username}-{self.title}',
-                allow_unicode=True,
-            )
+            base_slug = slugify(f'{self.owner.username}-{self.title}')
 
             slug = base_slug
             counter = 2

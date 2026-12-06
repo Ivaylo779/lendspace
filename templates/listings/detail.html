@@ -74,10 +74,10 @@
           </div>
           <div class="owner-mini">
             <a class="owner-avatar"
-               href="{% url 'profile' listing.owner.username %}"> {{ listing.owner.username|first|upper }} </a>
+               href="{% url 'profile-detail' listing.owner.username %}"> {{ listing.owner.username|first|upper }} </a>
             <div>
               <small>Shared by</small>
-              <a href="{% url 'profile' listing.owner.username %}"> {{ listing.owner.get_full_name|default:listing.owner.username }} </a>
+              <a href="{% url 'profile-detail' listing.owner.username %}"> {{ listing.owner.get_full_name|default:listing.owner.username }} </a>
               <span class="owner-rating">★ <b>Community member</b>
               </span>
             </div>

@@ -17,11 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
-from lendspace.views import HomePageView
+from lendspace.views import HomePageView, DashboardView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', HomePageView.as_view(), name='home'),
+    path('dashboard/', DashboardView.as_view(), name='dashboard'),
     path('listings/', include('listings.urls')),
     path('accounts/', include('accounts.urls')),
     path('bookings/', include('bookings.urls')),

@@ -5,7 +5,7 @@
 {% block content %}
   <section class="container narrow-page section-pad">
     <nav class="breadcrumbs">
-      <a href="{% url 'booking-list' %}">Bookings</a>
+      <a href="{% url 'bookings:list' %}">Bookings</a>
       <span>/</span>
       <span>Request details</span>
     </nav>
@@ -18,7 +18,7 @@
         <div>
           <span class="eyebrow">Item</span>
           <h2>
-            <a href="{% url 'listing-detail' booking.listing.slug %}"> {{ booking.listing.title }} </a>
+            <a href="{% url 'listings:detail' booking.listing.slug %}"> {{ booking.listing.title }} </a>
           </h2>
         </div>
         <span class="status-badge status-{{ booking.status }}"> {{ booking.get_status_display }} </span>
@@ -63,12 +63,12 @@
       {% if user == booking.listing.owner and booking.status == "pending" %}
         <div class="booking-actions">
           <form method="post"
-                action="{% url 'booking-update' booking.pk 'approved' %}">
+                action="{% url 'bookings:action' booking.pk 'approved' %}">
             {% csrf_token %}
             <button class="btn btn-primary" type="submit">Approve request</button>
           </form>
           <form method="post"
-                action="{% url 'booking-update' booking.pk 'rejected' %}">
+                action="{% url 'bookings:action' booking.pk 'rejected' %}">
             {% csrf_token %}
             <button class="btn btn-outline-danger" type="submit">Decline</button>
           </form>

@@ -1,6 +1,9 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied
+from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from bookings.forms import BookingCreateForm
 from .forms import ListingCreateForm, ListingBaseForm
 from .models import Listing, Category
 
@@ -29,6 +32,47 @@ class ListingDetailView(DetailView):
 
         return queryset
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        form = kwargs.get('booking_form') or BookingCreateForm(listing=self.object)
+
+        context['booking_form'] = form
+
+        return context
+
+    def post(self, request, *args, **kwargs):
+        self.object = self.get_object()
+
+        if not request.user.is_authenticated:
+            return redirect('login')
+
+        if self.object.owner == request.user:
+            raise PermissionDenied
+
+        form = BookingCreateForm(
+            request.POST,
+            listing=self.object,
+        )
+
+        if form.is_valid():
+            booking = form.save()
+
+            booking.listing = self.object
+            booking.borrower = request.user
+            booking.daily_price = self.object.daily_price
+
+            if self.object.daily_price is not None:
+                days = (booking.end_date - booking.start_date).days
+                booking.total_price = booking.daily_price * days
+            else:
+                booking.total_price = 0
+
+            booking.save()
+
+            return redirect('bookings:detail', pk=booking.pk)
+
+        return self.render_to_response(self.get_context_data(booking_form=form))
 
 class ListingCreateView(LoginRequiredMixin, CreateView):
     model = Listing

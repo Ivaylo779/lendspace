@@ -16,3 +16,8 @@ class HomePageView(TemplateView):
         context['categories'] = Category.objects.order_by('-name')[:8]
 
         return context
+
+
+
+class DashboardView(TemplateView):
+    template_name = 'dashboard/index.html'
