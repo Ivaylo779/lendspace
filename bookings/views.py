@@ -14,6 +14,7 @@ class BookingListView(LoginRequiredMixin, ListView):
     model = Booking
     context_object_name = 'bookings'
     template_name = 'bookings/list.html'
+    paginate_by = 10
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

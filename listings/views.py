@@ -1,11 +1,11 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
-from django.shortcuts import redirect
+from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from bookings.forms import BookingCreateForm
 from .forms import ListingCreateForm, ListingBaseForm
-from .models import Listing, Category
+from .models import Listing, Category, Favourite
 
 
 # Create your views here.
@@ -14,9 +14,12 @@ class ListingListView(ListView):
     model = Listing
     context_object_name = 'listings'
     template_name = 'listings/list.html'
+    paginate_by = 20
 
     def get_queryset(self):
-        return Listing.objects.filter(status=Listing.StatusChoices.PUBLISHED)
+        return Listing.objects.filter(
+            status=Listing.StatusChoices.PUBLISHED
+        ).select_related('owner').prefetch_related('listing_images', 'categories').order_by('-created_at')
 
 
 class ListingDetailView(DetailView):
@@ -90,6 +93,8 @@ class ListingCreateView(LoginRequiredMixin, CreateView):
         else:
             form.instance.lending_type = Listing.LendingTypeChoices.PAID
 
+        form.instance.status = Listing.StatusChoices.PUBLISHED
+
         return super().form_valid(form)
 
 
@@ -139,7 +144,28 @@ class FavouritesView(LoginRequiredMixin, ListView):
     template_name = 'listings/favourites.html'
 
     def get_queryset(self):
-        return Listing.objects.filter(owner=self.request.user)
+        return Listing.objects.filter(
+            favourites__user=self.request.user,
+            status=Listing.StatusChoices.PUBLISHED
+        ).select_related('owner').prefetch_related('listing_images', 'categories').order_by('-created_at')
+
+
+class FavouriteToggleView(LoginRequiredMixin, ListView):
+    model = Listing
+    context_object_name = 'listings'
+
+    def post(self, request, *args, **kwargs):
+        listing = get_object_or_404(Listing, slug=kwargs.get('slug'),status=Listing.StatusChoices.PUBLISHED)
+
+        if listing.owner == request.user:
+            raise PermissionDenied
+
+        favourite, created = Favourite.objects.get_or_create(user=request.user, listing=listing)
+
+        if not created:
+            favourite.delete()
+
+        return redirect('listings:detail', slug=listing.slug)
 
 
 class CategoryListView(ListView):

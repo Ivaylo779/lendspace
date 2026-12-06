@@ -115,7 +115,7 @@
           {% endif %}
           {% if user.is_authenticated and user != listing.owner %}
             <div class="sidebar-actions">
-              <form method="post" action="{% url 'favourite-toggle' listing.slug %}">
+              <form method="post" action="{% url 'listings:favourite_toggle' listing.slug %}">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.path }}">
                 <button class="btn btn-outline-primary w-100" type="submit">
