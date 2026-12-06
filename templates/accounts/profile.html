@@ -12,7 +12,6 @@
         {% endif %}
       </div>
       <div class="profile-copy">
-        <span class="eyebrow">A LendSpace neighbor</span>
         <h1>{{ profile.user.get_full_name|default:profile.user.username }}</h1>
         <p class="muted-copy">
           {% if profile.city %}
