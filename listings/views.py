@@ -133,6 +133,14 @@ class MyListingsView(LoginRequiredMixin, ListView):
         return Listing.objects.filter(owner=self.request.user).order_by('-created_at')
 
 
+class FavouritesView(LoginRequiredMixin, ListView):
+    model = Listing
+    context_object_name = 'listings'
+    template_name = 'listings/favourites.html'
+
+    def get_queryset(self):
+        return Listing.objects.filter(owner=self.request.user)
+
 
 class CategoryListView(ListView):
     model = Category

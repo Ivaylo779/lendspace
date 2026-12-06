@@ -5,6 +5,7 @@ from .views import ListingListView, ListingDetailView, ListingCreateView, Listin
 app_name = 'listings'
 urlpatterns = [
     path('personal/', MyListingsView.as_view(), name='mine'),
+    path('favourites/', ListingListView.as_view(), name='favourite'),
     path('categories/', CategoryListView.as_view(), name='categories_list'),
     path('categories/<slug:slug>/', CategoryDetailView.as_view(), name='categories_detail'),
     path('list/', ListingListView.as_view(), name='list'),

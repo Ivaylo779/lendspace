@@ -91,3 +91,6 @@ class MyBookingsView(LoginRequiredMixin, ListView):
     model = Booking
     context_object_name = 'bookings'
     template_name = 'bookings/mine.html'
+
+    def get_queryset(self):
+        return Booking.objects.filter(borrower=self.request.user)
