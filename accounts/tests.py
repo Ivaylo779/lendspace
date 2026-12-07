@@ -7,37 +7,22 @@ from accounts.models import Profile
 class UserTests(TestCase):
     User = get_user_model()
 
-    def test_create_user(self):
-        user = self.User.objects.create_user(
+    def setUp(self):
+        self.user = self.User.objects.create_user(
             username='testuser',
             password='test12345'
         )
 
-        self.assertIsNotNone(user)
-        self.assertTrue(user.check_password('test12345'))
+    def test_create_user(self):
+        self.assertIsNotNone(self.user)
+        self.assertTrue(self.user.check_password('test12345'))
 
     def test_username(self):
-        user = self.User.objects.create_user(
-            username='testuser',
-            password='test12345'
-        )
-
-        self.assertEqual(user.username, 'testuser')
+        self.assertEqual(self.user.username, 'testuser')
 
     def test_user_is_active(self):
-        user = self.User.objects.create_user(
-            username='testuser',
-            password='test12345'
-        )
-        self.assertIsNotNone(user)
-        self.assertTrue(user.is_active)
+        self.assertIsNotNone(self.user)
+        self.assertTrue(self.user.is_active)
 
     def test_user_profile_created(self):
-        User = get_user_model()
-
-        user = User.objects.create_user(
-            username='testuser',
-            password='test12345'
-        )
-
-        self.assertTrue(Profile.objects.filter(user=user).exists())
+        self.assertTrue(Profile.objects.filter(user=self.user).exists())

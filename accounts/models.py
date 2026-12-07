@@ -19,6 +19,9 @@ class LendSpaceUser(AbstractUser):
         },
     )
 
+    def __str__(self):
+        return f"User {self.username}"
+
 
 
 class Profile(TimeStampMixin):
@@ -27,3 +30,6 @@ class Profile(TimeStampMixin):
     bio = models.TextField(blank=True)
     city = models.CharField(max_length=100, blank=True)
     country = models.CharField(max_length=100, blank=True)
+
+    def __str__(self):
+        return f"{self.user.username}\'s profile"

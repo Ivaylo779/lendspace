@@ -13,6 +13,9 @@ class Category(TimeStampMixin):
     slug = models.SlugField(max_length=100, unique=True)
     description = models.TextField()
 
+    def __str__(self):
+        return self.name
+
 class Listing(models.Model):
     class ConditionChoices(models.TextChoices):
         NEW = 'new', 'New'
@@ -81,6 +84,9 @@ class Listing(models.Model):
 
         super().save(*args, **kwargs)
 
+    def __str__(self):
+        return f'{self.owner.username}-{self.title}'
+
 
 
 class ListingImage(models.Model):
@@ -94,6 +100,9 @@ class ListingImage(models.Model):
     position = models.PositiveIntegerField(default=0)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
+    def __str__(self):
+        return f'{self.listing.title}-{self.listing.slug}'
+
 
 class Favourite(models.Model):
     listing = models.ForeignKey(
@@ -106,6 +115,9 @@ class Favourite(models.Model):
         on_delete=models.CASCADE,
         related_name='favourites',
     )
+
+    def __str__(self):
+        return f'{self.user.username}-{self.listing.title}'
 
     class Meta:
         unique_together = ('listing', 'user')

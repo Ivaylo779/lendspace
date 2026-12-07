@@ -46,3 +46,6 @@ class Booking(TimeStampMixin):
         blank=True,
         null=True,
     )
+
+    def __str__(self):
+        return f"{self.listing.title} borrowed by {self.borrower.username} - {self.start_date} - {self.end_date}"

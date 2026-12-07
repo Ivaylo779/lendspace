@@ -19,6 +19,9 @@ class Conversation(TimeStampMixin):
         related_name='conversations',
     )
 
+    def __str__(self):
+        return f"conversation about the {self.listing.title} listing"
+
 
 class Message(models.Model):
     conversation = models.ForeignKey(
@@ -34,3 +37,6 @@ class Message(models.Model):
     content = models.TextField()
     is_read = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Message: {self.content} in a {self.conversation}"
