@@ -24,6 +24,8 @@ class ConversationView(LoginRequiredMixin, DetailView):
 
         context['form'] = MessageForm()
 
+        return context
+
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
 
@@ -36,7 +38,7 @@ class ConversationView(LoginRequiredMixin, DetailView):
             message.save()
 
             return redirect(
-                'messaging:detail',
+                'messages:conversation',
                 pk=self.object.pk,
             )
 
@@ -79,7 +81,7 @@ class ConversationCreateView(LoginRequiredMixin, View):
             conversation.save()
 
         return redirect(
-            'messaging:detail',
+            'messages:conversation',
             pk=conversation.pk,
         )
 

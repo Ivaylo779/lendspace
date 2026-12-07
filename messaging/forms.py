@@ -8,6 +8,9 @@ class MessageForm(ModelForm):
         model = Message
         fields = ['content']
         widgets = {
-            'content': forms.Textarea(attrs={'rows': 4, 'cols': 80}),
-            'placeholder': 'Write your message...',
+            'content': forms.Textarea(attrs={
+                'rows': 4,
+                'class': 'form-control',
+                'placeholder': 'Write your message...',
+            }),
         }

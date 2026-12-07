@@ -49,7 +49,7 @@
                  href="{# url notifications #}"
                  aria-label="Notifications">♧</a>
               <a class="icon-link"
-                 href="{# url conversations-list #}"
+                 href="{% url 'messages:conversations_list' %}"
                  aria-label="Messages">✉</a>
               <div class="dropdown">
                 <button class="avatar-button dropdown-toggle"
@@ -137,11 +137,6 @@
           <a href="{% url 'home' %}#how-it-works">How it works</a>
           <a href="{% url 'register' %}">About LendSpace</a>
           <a href="mailto:hello@lendspace.example">Contact</a>
-        </div>
-        <div>
-          <h2 class="footer-title">Good to know</h2>
-          <a href="#">Privacy policy</a>
-          <a href="#">Terms of service</a>
         </div>
       </div>
       <div class="container footer-bottom">
