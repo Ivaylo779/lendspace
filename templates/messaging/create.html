@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Message Owner</h2>
+
+    <div class="listing-info">
+        <h3>{{ listing.title }}</h3>
+        <p>Owner: {{ listing.owner.username }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">
+            Send Message
+        </button>
+    </form>
+</div>
+{% endblock %}
+

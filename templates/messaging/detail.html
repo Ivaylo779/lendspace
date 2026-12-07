@@ -4,7 +4,7 @@
 {% endblock %}
 {% block content %}
   <section class="container message-page">
-    <a class="back-link" href="{% url 'conversation-list' %}">← All conversations</a>
+    <a class="back-link" href="{% url 'messages:conversation' pk %}">← All conversations</a>
     <div class="message-window">
       <header class="message-header">
         <span class="row-avatar">{{ conversation.listing.title|first|upper }}</span>
@@ -18,7 +18,7 @@
             {% endfor %}
           </small>
         </div>
-        <a href="{% url 'listing-detail' conversation.listing.slug %}"
+        <a href="{% url 'listings:detail' conversation.listing.slug %}"
            class="text-link">View item ↗</a>
       </header>
       <div class="message-thread">

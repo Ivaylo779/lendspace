@@ -12,7 +12,7 @@
     <div>
       <span class="eyebrow">The neighborhood shelf</span>
       <h1>
-          Find what you <em>need.</em>
+        Find what you <em>need.</em>
       </h1>
       <p>Useful things, shared by people just around the corner.</p>
     </div>
@@ -124,6 +124,30 @@
             {% include "components/listing_card.html" %}
           {% endfor %}
         </div>
+        {% if is_paginated %}
+          <nav class="pagination-wrap" aria-label="Pagination">
+            <span class="pagination-context">
+              Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span>
+            <div class="pagination-controls">
+              {% if page_obj.has_previous %}
+                <a class="page-link"
+                   href="{% querystring page=page_obj.previous_page_number %}"
+                   aria-label="Previous page">←</a>
+              {% endif %}
+              {% for number in page_obj.paginator.page_range %}
+                <a class="page-link{% if page_obj.number == number %} active{% endif %}"
+                   href="{% querystring page=number %}"
+                   {% if page_obj.number == number %}aria-current="page"{% endif %}>{{ number }}</a>
+              {% endfor %}
+              {% if page_obj.has_next %}
+                <a class="page-link"
+                   href="{% querystring page=page_obj.next_page_number %}"
+                   aria-label="Next page">→</a>
+              {% endif %}
+            </div>
+          </nav>
+        {% endif %}
       {% else %}
         {% include "components/empty_state.html" with title="No items found" description="Try a different search or remove a filter to see more nearby." action_url="/listings/" action_label="Clear filters" %}
       {% endif %}

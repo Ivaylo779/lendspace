@@ -63,14 +63,14 @@
       {% if user == booking.listing.owner and booking.status == "pending" %}
         <div class="booking-actions">
           <form method="post"
-                action="{% url 'bookings:action' booking.pk 'approved' %}">
+                action="{% url 'bookings:action' booking.pk %}">
             {% csrf_token %}
-            <button class="btn btn-primary" type="submit">Approve request</button>
+            <button class="btn btn-primary" type="submit" name="action" value="approve">Approve request</button>
           </form>
           <form method="post"
-                action="{% url 'bookings:action' booking.pk 'rejected' %}">
+                action="{% url 'bookings:action' booking.pk %}">
             {% csrf_token %}
-            <button class="btn btn-outline-danger" type="submit">Decline</button>
+            <button class="btn btn-outline-danger" type="submit" name="action" value="reject">Decline</button>
           </form>
         </div>
       {% endif %}

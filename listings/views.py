@@ -1,5 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
+from django.db.models import Q
 from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -14,13 +15,22 @@ class ListingListView(ListView):
     model = Listing
     context_object_name = 'listings'
     template_name = 'listings/list.html'
-    paginate_by = 20
+    paginate_by = 21
 
     def get_queryset(self):
-        return Listing.objects.filter(
+        queryset = Listing.objects.filter(
             status=Listing.StatusChoices.PUBLISHED
-        ).select_related('owner').prefetch_related('listing_images', 'categories').order_by('-created_at')
+        )
 
+        filter_search = self.request.GET.get('q')
+
+        if filter_search:
+            queryset = queryset.filter(
+                Q(title__icontains=filter_search) | Q(description__icontains=filter_search) |
+                Q(city__icontains=filter_search) | Q(country__icontains=filter_search)
+            )
+
+        return queryset.select_related('owner').prefetch_related('listing_images', 'categories').order_by('-created_at')
 
 class ListingDetailView(DetailView):
     model = Listing
@@ -59,7 +69,7 @@ class ListingDetailView(DetailView):
         )
 
         if form.is_valid():
-            booking = form.save()
+            booking = form.save(commit=False)
 
             booking.listing = self.object
             booking.borrower = request.user
@@ -150,7 +160,7 @@ class FavouritesView(LoginRequiredMixin, ListView):
         ).select_related('owner').prefetch_related('listing_images', 'categories').order_by('-created_at')
 
 
-class FavouriteToggleView(LoginRequiredMixin, ListView):
+class FavouriteToggleView(LoginRequiredMixin, DetailView):
     model = Listing
     context_object_name = 'listings'
 

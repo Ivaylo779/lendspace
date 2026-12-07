@@ -16,7 +16,7 @@
         {% endfor %}
       </div>
     {% else %}
-      {% include "components/empty_state.html" with title="Nothing saved just yet" description="Save a listing you like and it'll be waiting here." action_url="/listings/" action_label="Browse items" %}
+      {% include "components/empty_state.html" with title="Nothing saved just yet" description="Save a listing you like and it'll be waiting here." action_url="/listings/list/" action_label="Browse items" %}
     {% endif %}
   </section>
 {% endblock %}

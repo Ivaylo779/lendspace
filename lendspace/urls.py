@@ -16,7 +16,6 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-
 from lendspace.views import HomePageView, DashboardView
 
 urlpatterns = [
@@ -26,4 +25,5 @@ urlpatterns = [
     path('listings/', include('listings.urls')),
     path('accounts/', include('accounts.urls')),
     path('bookings/', include('bookings.urls')),
+    path('messages/', include('messaging.urls')),
 ]
