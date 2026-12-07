@@ -75,7 +75,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
-    'drf_spectacular'
+    'drf_spectacular',
+    'django_filters',
 ] + PROJECT_APPS
 
 MIDDLEWARE = [

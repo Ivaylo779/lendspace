@@ -194,8 +194,13 @@ class CategoryDetailView(DetailView):
 
 class ListingListAPIView(ListAPIView):
     queryset = Listing.objects.filter(status=Listing.StatusChoices.PUBLISHED)
-
     serializer_class = ListingSerializer
+    filterset_fields = [
+        'city',
+        'country',
+        'condition',
+        'lending_type',
+    ]
 
 class ListingDetailAPIView(RetrieveAPIView):
     queryset = Listing.objects.filter(status=Listing.StatusChoices.PUBLISHED)

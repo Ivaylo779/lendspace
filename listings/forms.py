@@ -1,6 +1,4 @@
 from django import forms
-from django.contrib.auth.mixins import LoginRequiredMixin
-
 from listings.models import Listing
 class ListingBaseForm(forms.ModelForm):
     class Meta:
