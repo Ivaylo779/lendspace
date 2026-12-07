@@ -4,9 +4,12 @@ from django.db.models import Q
 from django.shortcuts import redirect, get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from rest_framework.generics import ListAPIView, RetrieveAPIView
+
 from bookings.forms import BookingCreateForm
 from .forms import ListingCreateForm, ListingBaseForm
 from .models import Listing, Category, Favourite
+from .serializers import ListingSerializer
 
 
 # Create your views here.
@@ -187,3 +190,13 @@ class CategoryListView(ListView):
 class CategoryDetailView(DetailView):
     model = Category
     template_name = 'categories/detail.html'
+
+
+class ListingListAPIView(ListAPIView):
+    queryset = Listing.objects.filter(status=Listing.StatusChoices.PUBLISHED)
+
+    serializer_class = ListingSerializer
+
+class ListingDetailAPIView(RetrieveAPIView):
+    queryset = Listing.objects.filter(status=Listing.StatusChoices.PUBLISHED)
+    serializer_class = ListingSerializer

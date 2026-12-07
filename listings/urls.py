@@ -1,9 +1,12 @@
 from django.urls import path, include
 from .views import ListingListView, ListingDetailView, ListingCreateView, ListingUpdateView, ListingDeleteView, \
-    CategoryListView, CategoryDetailView, MyListingsView, FavouritesView, FavouriteToggleView
+    CategoryListView, CategoryDetailView, MyListingsView, FavouritesView, FavouriteToggleView, ListingListAPIView, \
+    ListingDetailAPIView
 
 app_name = 'listings'
 urlpatterns = [
+    path('api/list/', ListingListAPIView.as_view(), name='api_list'),
+    path('api/<int:pk>/', ListingDetailAPIView.as_view(), name='api_detail'),
     path('personal/', MyListingsView.as_view(), name='mine'),
     path('favourites/', FavouritesView.as_view(), name='favourite'),
     path('categories/', CategoryListView.as_view(), name='categories_list'),
