@@ -6,6 +6,8 @@ LendSpace is a Django marketplace for lending and borrowing useful items within 
 
 LendSpace is designed around neighbor-to-neighbor sharing. It does not use a shopping cart or checkout flow.
 
+ **Live demo:** https://lendspace.onrender.com
+
 ## Features
 
 - Django-rendered, responsive pages built with Django Templates, Django Forms, and Bootstrap 5.
