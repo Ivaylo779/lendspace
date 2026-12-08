@@ -60,10 +60,15 @@ source .venv/bin/activate
 
 ### 2. Install dependencies
 
+`requirements.txt` is currently encoded as UTF-16. Convert it to UTF-8 once before installing with pip:
+
 ```bash
+python -c "from pathlib import Path; p=Path('requirements.txt'); p.write_text(p.read_text(encoding='utf-16'), encoding='utf-8')"
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
+
+The conversion preserves the pinned package list; it only changes the text encoding so pip can read the file.
 
 ### 3. Create a PostgreSQL database
 
