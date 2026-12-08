@@ -17,8 +17,6 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, SpectacularRedocView
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
-
 from lendspace.views import HomePageView, DashboardView
 
 urlpatterns = [
@@ -32,4 +30,5 @@ urlpatterns = [
     path('accounts/', include('accounts.urls')),
     path('bookings/', include('bookings.urls')),
     path('messages/', include('messaging.urls')),
+    path('notifications/', include('notifications.urls')),
 ]

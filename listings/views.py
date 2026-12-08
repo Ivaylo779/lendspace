@@ -26,14 +26,21 @@ class ListingListView(ListView):
         )
 
         filter_search = self.request.GET.get('q')
+        filter_location = self.request.GET.get('location')
 
         if filter_search:
             queryset = queryset.filter(
-                Q(title__icontains=filter_search) | Q(description__icontains=filter_search) |
-                Q(city__icontains=filter_search) | Q(country__icontains=filter_search)
+                Q(title__icontains=filter_search) |
+                Q(description__icontains=filter_search)
             )
 
-        return queryset.select_related('owner').prefetch_related('listing_images', 'categories').order_by('-created_at')
+        if filter_location:
+            queryset = queryset.filter(
+                Q(city__icontains=filter_location) |
+                Q(country__icontains=filter_location)
+            )
+
+        return queryset
 
 class ListingDetailView(DetailView):
     model = Listing
@@ -190,6 +197,20 @@ class CategoryListView(ListView):
 class CategoryDetailView(DetailView):
     model = Category
     template_name = 'categories/detail.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['listings'] = self.object.listings.filter(
+            status=Listing.StatusChoices.PUBLISHED
+        ).select_related(
+            'owner'
+        ).prefetch_related(
+            'listing_images',
+            'categories',
+        ).order_by('-created_at')
+
+        return context
 
 
 class ListingListAPIView(ListAPIView):

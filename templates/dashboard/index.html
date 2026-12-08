@@ -18,7 +18,7 @@
         <span class="stat-icon">◇</span>
         <span class="stat-label">Your listings</span>
         <strong>{{ listing_count }}</strong>
-        <a href="{# url my-listings #}">Manage items →</a>
+        <a href="{% url 'listings:mine' %}">Manage items →</a>
       </article>
       <article class="stat-card">
         <span class="stat-icon">↗</span>
@@ -29,8 +29,8 @@
       <article class="stat-card">
         <span class="stat-icon">♡</span>
         <span class="stat-label">Saved favorites</span>
-        <strong>{{ user.favourite_set.count }}</strong>
-        <a href="{# url favourite-list #}">See favorites →</a>
+        <strong>{{ favourite_count}}</strong>
+        <a href="{% url 'listings:favourite' %}">See favorites →</a>
       </article>
     </div>
     <div class="section-heading dashboard-heading">
@@ -61,14 +61,14 @@
         {% endfor %}
       </div>
     {% else %}
-      {% include "components/empty_state.html" with title="No active bookings" description="When a borrow request is approved, it will show up here." action_url="/listings/" action_label="Find something to borrow" %}
+      {% include "components/empty_state.html" with title="No active bookings" description="When a borrow request is approved, it will show up here." action_url="/listings/list" action_label="Find something to borrow" %}
     {% endif %}
     <div class="section-heading dashboard-heading">
       <div>
         <span class="eyebrow">Things you’re sharing</span>
         <h2>Your latest listings</h2>
       </div>
-      <a class="text-link" href="{# url my-listings #}">Manage listings →</a>
+      <a class="text-link" href="{% url 'listings:mine' %}">Manage listings →</a>
     </div>
     {% if recent_listings %}
       <div class="listing-grid">

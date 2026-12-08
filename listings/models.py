@@ -97,7 +97,6 @@ class ListingImage(models.Model):
     )
     image = models.ImageField(upload_to='listing_images')
     alt_text = models.CharField(max_length=150)
-    position = models.PositiveIntegerField(default=0)
     uploaded_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

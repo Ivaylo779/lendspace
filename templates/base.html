@@ -46,7 +46,7 @@
           <div class="nav-actions d-flex align-items-center gap-2">
             {% if user.is_authenticated %}
               <a class="icon-link"
-                 href="{# url notifications #}"
+                 href="{% url 'notifications:list' %}"
                  aria-label="Notifications">♧</a>
               <a class="icon-link"
                  href="{% url 'messages:conversations_list' %}"

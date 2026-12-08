@@ -1,5 +1,7 @@
 from django import forms
-from listings.models import Listing
+from listings.models import Listing, ListingImage
+
+
 class ListingBaseForm(forms.ModelForm):
     class Meta:
         model = Listing
@@ -22,3 +24,16 @@ class ListingCreateForm(ListingBaseForm):
 
 class ListingUpdateForm(ListingBaseForm):
     ...
+
+class ListingImageForm(forms.ModelForm):
+    class Meta:
+        model = ListingImage
+        fields = ['image', 'alt_text']
+
+        widgets = {
+            'image': forms.FileInput(
+                attrs={
+                    'class': 'form-control',
+                }
+            ),
+        }
